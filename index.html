@@ -523,7 +523,8 @@ let sending = false;
 async function sendToSheet(d){
   if(!/^https:\/\/script\.google\.com\//.test(SHEET_URL)) return false;
   try{
-    await fetch(SHEET_URL, {method:"POST", mode:"no-cors", headers:{"Content-Type":"text/plain;charset=utf-8"}, body:JSON.stringify(d)});
+    const body = new URLSearchParams(d);
+    await fetch(SHEET_URL, {method:"POST", mode:"no-cors", body});
     return true;
   }catch(_){ return false; }
 }
