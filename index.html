@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light only">
+<meta name="theme-color" content="#2F4A2C">
+<title>Jace Dylan's Safari 1st Birthday</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:ital,wght@0,400;0,600;0,700;1,700&family=Mrs+Saint+Delafield&family=Rye&display=swap" rel="stylesheet">
+<style>
+/* VOICE: playful, warm, a toddler's safari expedition.
+   IDEA: a field guide / expedition kit spread on a jungle floor: torn paper notes, signposts, a map, snapshots.
+   PICTURE: the "Jace Dylan's 1st Birthday" signboard with baby animals, framed by hanging jungle vines.
+   COLOUR: watercolor paper cream, jungle green ink, the five dress-code browns. Light only, in every app mode.
+   TYPE: clean grotesk body, signature script, western display caps. LAYOUT: one centered column, foliage on both edges. */
+:root{
+  color-scheme:only light;
+  --paper:#F7F0E4; --ink:#34472F; --ink-soft:#5E6B52; --leaf:#5F7F4E; --leaf-d:#2F4A2C;
+  --b1:#3D2410; --b2:#5C3A1E; --b3:#8A5A2A; --b4:#B07A46; --b5:#D8B28B;
+  --sans:"Hanken Grotesk","Helvetica Neue",Arial,sans-serif;
+  --script:"Mrs Saint Delafield","Brush Script MT",cursive;
+  --display:"Rye","Rockwell",Georgia,serif;
+}
+:root[data-theme=dark],:root[data-theme=light]{color-scheme:only light}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth;background:var(--paper);overflow-x:clip}
+body{margin:0;color:var(--ink);font:17px/1.6 var(--sans);overflow-x:clip;background:var(--paper)}
+body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;background:url(a/paperbg.jpg) center/cover no-repeat}
+img{display:block;max-width:100%}
+a{color:var(--b3)}
+:focus-visible{outline:3px solid var(--b4);outline-offset:3px;border-radius:8px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<!-- ============ SIDE FOLIAGE + ANIMALS ============ -->
+<style>
+.jungle{position:fixed;top:0;bottom:0;width:clamp(70px,15vw,250px);pointer-events:none;z-index:3}
+.jungle.l{left:0}.jungle.r{right:0}
+.jungle img{position:absolute;filter:drop-shadow(0 6px 8px rgba(30,45,25,.2))}
+.jungle .flip{transform:scaleX(-1)}
+.jungle .v1{top:-40px;left:-34%;width:105%;transform-origin:top center;animation:sway 7s ease-in-out infinite alternate}
+.jungle.r .v1{left:auto;right:-34%;animation-name:swayr}
+.jungle .lf1{top:22%;left:-44%;width:80%;transform:rotate(-24deg)}
+.jungle.r .lf1{left:auto;right:-40%;transform:scaleX(-1) rotate(-20deg)}
+.jungle .lf2{top:52%;left:-30%;width:70%;transform:rotate(14deg)}
+.jungle.r .lf2{left:auto;right:-36%;transform:scaleX(-1) rotate(10deg)}
+.jungle .plant{top:30%;left:-36%;width:90%}
+.jungle.r .plant{left:auto;right:-40%;transform:scaleX(-1)}
+.jungle .an{z-index:1;animation:peek 6s ease-in-out infinite}
+.jungle .bush{bottom:-6%;left:-95%;width:250%}
+.jungle.r .bush{left:auto;right:-95%;transform:scaleX(-1)}
+.jungle.l .a1{top:27%;left:-4%;width:112%}
+.jungle.l .a2{bottom:2%;left:6%;width:74%;animation-delay:-2s}
+.jungle.r .a1{top:15%;right:-8%;width:68%;transform:scaleX(-1) rotate(-6deg);animation-delay:-1s}
+.jungle.r .a2{top:40%;right:-2%;width:92%;animation-delay:-3s}
+.jungle.r .a3{bottom:3%;right:4%;width:100%;animation-delay:-4s}
+@keyframes sway{from{transform:rotate(-1.6deg)}to{transform:rotate(1.6deg)}}
+@keyframes swayr{from{transform:scaleX(-1) rotate(-1.6deg)}to{transform:scaleX(-1) rotate(1.6deg)}}
+@keyframes peek{0%,100%{translate:0 0}50%{translate:0 -6px}}
+@media (max-height:700px){.jungle.r .a1{display:none}}
+@media (max-width:900px){.jungle .plant{display:none}}
+@media (max-width:600px){
+  .jungle{width:62px}
+  .jungle .v1{left:-50%;width:150%}.jungle.r .v1{right:-50%}
+  .jungle .lf1{left:-70%;width:120%;top:30%}.jungle.r .lf1{right:-70%}
+  .jungle .lf2{left:-80%;width:110%;top:60%}.jungle.r .lf2{right:-80%}
+  .jungle .bush{left:-140%;width:320%;bottom:-4%}.jungle.r .bush{right:-140%}
+  .jungle.l .a1{top:36%;left:-70%;width:150%}
+  .jungle.l .a2{left:-30%;width:110%;bottom:1%}
+  .jungle.r .a1{top:16%;right:-55%;width:110%}
+  .jungle.r .a2{top:58%;right:-75%;width:150%}
+  .jungle.r .a3{right:-40%;width:130%;bottom:1%}
+}
+main{position:relative;z-index:2}
+.wrap{max-width:1180px;margin:0 auto;padding:0 clamp(50px,13vw,190px)}
+.wrap>*{max-width:820px;margin-inline:auto}
+.wrap>.reel{max-width:none;margin-inline:calc(50% - 50vw)}
+@media (max-width:600px){.wrap{padding:0 30px}}
+.sec{padding:clamp(40px,7vw,80px) 0;position:relative}
+.h2{font-family:var(--display);font-weight:400;color:var(--leaf-d);font-size:clamp(30px,6.4vw,46px);line-height:1.05;text-align:center;margin:0;text-wrap:balance;letter-spacing:.01em}
+.kicker{font-family:var(--script);color:var(--b3);font-size:clamp(40px,9vw,60px);line-height:.9;text-align:center;margin:0 0 -4px}
+.lede{text-align:center;color:var(--ink-soft);max-width:44ch;margin:12px auto 28px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:12px 28px;border:0;border-radius:999px;cursor:pointer;
+  font:700 17px var(--sans);letter-spacing:.03em;color:#FFF8EC;background:var(--b2);box-shadow:0 5px 0 var(--b1);text-decoration:none;transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 7px 0 var(--b1)}
+.btn:active{transform:translateY(3px);box-shadow:0 2px 0 var(--b1)}
+.btn.ghost{background:#FFF8EC;color:var(--b2);box-shadow:0 4px 0 var(--b4);border:2px solid var(--b4)}
+.btn svg{width:20px;height:20px;flex:none}
+.paper{position:relative;background:url(a/paper.webp) center/100% 100% no-repeat;padding:clamp(34px,7vw,60px) clamp(26px,6vw,58px)}
+</style>
+<div class="jungle l" aria-hidden="true">
+  <img class="v1" src="a/vine.webp" alt="">
+  <img class="lf1" src="a/leaf4.webp" alt="">
+  <img class="plant" src="a/leaf1.webp" alt="">
+  <img class="an a1" src="a/lion.webp" alt="">
+  <img class="lf2" src="a/leaf5.webp" alt="">
+  <img class="bush" src="a/bush.webp" alt="">
+  <img class="an a2" src="a/giraffe.webp" alt="">
+</div>
+<div class="jungle r" aria-hidden="true">
+  <img class="v1" src="a/vine.webp" alt="">
+  <img class="lf1" src="a/leaf4.webp" alt="">
+  <img class="plant" src="a/leaf1.webp" alt="">
+  <img class="an a1" src="a/giraffe.webp" alt="">
+  <img class="an a2" src="a/tiger.webp" alt="">
+  <img class="lf2" src="a/leaf5.webp" alt="">
+  <img class="bush" src="a/bush.webp" alt="">
+  <img class="an a3" src="a/lion.webp" alt="">
+</div>
+
+<main>
+<!-- ============ HERO ============ -->
+<style>
+.hero{padding-top:clamp(18px,4vw,34px);text-align:center}
+.hero .top{font-family:var(--display);color:var(--b3);font-size:clamp(15px,3.6vw,20px);letter-spacing:.08em;margin:0}
+.topnav{display:flex;flex-wrap:wrap;justify-content:center;gap:clamp(8px,2vw,14px);margin:0 auto clamp(10px,2.4vw,20px);padding-top:4px}
+.tag{--t:-2deg;position:relative;display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:10px 18px 10px 14px;border-radius:14px;text-decoration:none;
+  font:700 15px/1.15 var(--sans);letter-spacing:.02em;color:#FFF6E8;background:linear-gradient(180deg,var(--c1),var(--c2));
+  box-shadow:inset 0 2px 0 rgba(255,255,255,.25),0 5px 0 var(--c3),0 9px 14px rgba(61,36,16,.25);transform:rotate(var(--t));
+  transition:transform .2s cubic-bezier(.3,1.6,.5,1),box-shadow .15s;animation:pop .6s cubic-bezier(.3,1.6,.5,1) backwards}
+.tag:nth-child(1){--c1:#7C9A5E;--c2:#5F7F4E;--c3:#3E5A31;--t:-3deg;animation-delay:.1s}
+.tag:nth-child(2){--c1:#B98450;--c2:#8A5A2A;--c3:#5C3A1E;--t:2deg;animation-delay:.25s}
+.tag:nth-child(3){--c1:#7C9A5E;--c2:#4E6B40;--c3:#2F4A2C;--t:-1.5deg;animation-delay:.4s}
+.tag:nth-child(4){--c1:#6E4628;--c2:#5C3A1E;--c3:#3D2410;--t:2.5deg;animation-delay:.55s}
+.tag::before{content:"";position:absolute;top:6px;left:50%;width:7px;height:7px;margin-left:-3.5px;border-radius:50%;background:rgba(255,246,232,.75);box-shadow:inset 0 1px 1px rgba(0,0,0,.3)}
+.tag svg{width:24px;height:24px;flex:none;filter:drop-shadow(0 1px 0 rgba(0,0,0,.2))}
+.tag span{padding-top:4px}
+.tag:hover,.tag:focus-visible{transform:rotate(0) translateY(-3px) scale(1.05);animation:wiggle .5s ease-in-out}
+.tag:active{transform:translateY(3px);box-shadow:inset 0 2px 0 rgba(255,255,255,.25),0 2px 0 var(--c3),0 4px 8px rgba(61,36,16,.25)}
+@keyframes pop{from{transform:translateY(-14px) scale(.7) rotate(var(--t));opacity:0}}
+@keyframes wiggle{25%{transform:rotate(4deg) scale(1.05)}50%{transform:rotate(-4deg) scale(1.05)}75%{transform:rotate(2deg) scale(1.05)}}
+@media (max-width:480px){.topnav{display:grid;grid-template-columns:1fr 1fr;max-width:360px;gap:12px 10px}.tag{font-size:13px;padding:10px 10px 8px;gap:6px;justify-content:center;text-align:left}.tag svg{width:20px;height:20px}}
+.sign{position:relative;margin:4px auto 0;max-width:640px}
+.sign .board{width:100%;animation:bob 5s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-6px)}}
+.cd{display:flex;justify-content:center;gap:clamp(8px,2.4vw,16px);margin:34px auto 8px;flex-wrap:wrap}
+.cd div{width:clamp(66px,17vw,92px);padding:12px 4px 10px;background:var(--b3);color:#FFF4E2;border-radius:14px 14px 18px 18px;box-shadow:inset 0 -6px 0 var(--b2),0 6px 12px rgba(61,36,16,.25);position:relative}
+.cd div::before{content:"";position:absolute;left:50%;top:-9px;width:8px;height:12px;margin-left:-4px;background:var(--b2);border-radius:3px}
+.cd b{display:block;font-family:var(--display);font-weight:400;font-size:clamp(28px,7vw,40px);line-height:1}
+.cd span{font-size:12px;letter-spacing:.14em;text-transform:uppercase}
+.cdnote{color:var(--ink-soft);font-size:15px;margin:6px 0 24px}
+</style>
+<style>
+.hangwrap{perspective:900px;margin-top:clamp(6px,2vw,18px)}
+.branch{position:relative;height:40px;max-width:560px;margin:0 auto}
+.branch svg{position:absolute;inset:0;width:100%;height:100%}
+.branch img{position:absolute;filter:drop-shadow(0 3px 4px rgba(30,45,25,.25))}
+.branch .b1{left:-3%;top:-22px;width:80px;transform:rotate(-60deg)}
+.branch .b2{right:-1%;top:-18px;width:64px;transform:rotate(40deg) scaleX(-1)}
+.branch .b3{left:46%;top:-16px;width:54px;transform:rotate(-100deg)}
+.hang{position:relative;max-width:500px;margin:-10px auto 0;transform-origin:50% -36px;animation:swing 6s ease-in-out infinite;container-type:inline-size}
+@keyframes swing{0%,100%{transform:rotateX(8deg) rotate(-1.8deg)}50%{transform:rotateX(-8deg) rotate(1.8deg)}}
+.hang .rope{position:absolute;top:-28px;width:5px;height:calc(28px + 16%);background:repeating-linear-gradient(160deg,#EADBC6 0 4px,#CDB79A 4px 7px);border-radius:3px}
+.hang .rope.a{left:15.4%}.hang .rope.b{left:85.6%}
+.hang img{width:100%;position:relative}
+.hang .txt{position:absolute;left:10%;right:9%;top:32%;bottom:8%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:1.2cqw}
+.etch{font-family:var(--display);font-weight:400;color:#5A3D27;margin:0;line-height:1.1;
+  text-shadow:0 1px 0 rgba(255,244,228,.75),0 -1px 0 rgba(40,24,12,.35);mix-blend-mode:multiply}
+.hang .dow{font-size:clamp(11px,3.6cqw,18px);letter-spacing:.32em;opacity:.85}
+.hang .date{font-size:clamp(22px,8.4cqw,42px);color:#4A2F1B}
+.hang .rule{display:flex;align-items:center;gap:2.4cqw;width:78%}
+.hang .rule::before,.hang .rule::after{content:"";flex:1;height:2px;background:#5A3D27;opacity:.45;box-shadow:0 1px 0 rgba(255,244,228,.7)}
+.hang .time{font-size:clamp(16px,5.6cqw,28px);color:#4A2F1B;letter-spacing:.06em}
+.hang .place{display:inline-flex;align-items:center;gap:.4em;font-size:clamp(11px,3.5cqw,17px);letter-spacing:.04em;text-decoration:none;
+  border-bottom:2px dashed rgba(90,61,39,.55);padding:2px 2px 3px;margin-top:.8cqw;transition:color .15s,border-color .15s}
+.hang .place:hover,.hang .place:focus-visible{color:#2F4A2C;border-bottom-color:#2F4A2C}
+.hang .place svg{width:1.05em;height:1.05em;flex:none}
+.hang .tap{font-family:var(--sans);font-weight:700;font-size:clamp(10px,2.8cqw,13px);letter-spacing:.12em;text-transform:uppercase;color:#6B4A30;opacity:.8;margin:0}
+</style>
+<section class="sec hero" id="top" data-sec>
+  <div class="wrap">
+    <nav class="topnav" aria-label="Jump to section">
+      <a class="tag" href="#gallery"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="7" cy="16" r="4"/><circle cx="17" cy="16" r="4"/><path d="M11 16h2M5 12 7 5h2M19 12l-2-7h-2"/></svg><span>See our little explorer</span></a>
+      <a class="tag" href="#dress"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 15c3-1.3 6-2 10-2s7 .7 10 2"/><path d="M6 14c0-5 2.7-8 6-8s6 3 6 8"/><path d="M6.5 11.5h11"/></svg><span>Dress code</span></a>
+      <a class="tag" href="#map"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-6 7-11.5a7 7 0 0 0-14 0C5 15 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span>Location</span></a>
+      <a class="tag" href="#rsvp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8a2 2 0 0 0 2-2h14a2 2 0 0 0 2 2v8a2 2 0 0 0-2 2H5a2 2 0 0 0-2-2z"/><path d="M14 6v12" stroke-dasharray="2 2"/><path d="m8 10 .9 1.8 2 .3-1.4 1.4.3 2L8 14.6l-1.8.9.3-2-1.4-1.4 2-.3z" fill="currentColor" stroke="none"/></svg><span>Reserve your attendance</span></a>
+    </nav>
+    <div class="sign">
+      <img class="board" src="a/hero.webp" alt="Please join us to celebrate Jace Dylan's 1st birthday, with a baby giraffe, lion and elephant around a wooden sign">
+    </div>
+    <div class="hangwrap">
+    <div class="branch" aria-hidden="true">
+      <svg viewBox="0 0 560 40" preserveAspectRatio="none"><path d="M0 20 C110 9 200 27 290 18 S470 11 560 22" stroke="#6B4626" stroke-width="12" fill="none" stroke-linecap="round"/><path d="M8 18 C120 8 210 25 290 16" stroke="#8A5A2A" stroke-width="4" fill="none" stroke-linecap="round" opacity=".6"/></svg>
+      <img class="b1" src="a/leaf4.webp" alt=""><img class="b3" src="a/leaf5.webp" alt=""><img class="b2" src="a/leaf4.webp" alt="">
+    </div>
+    <div class="hang">
+      <span class="rope a"></span><span class="rope b"></span>
+      <img src="a/hangsign.webp" alt="">
+      <div class="txt">
+        <p class="etch dow">FRIDAY</p>
+        <p class="etch date">December 18, 2026</p>
+        <div class="rule"><p class="etch time">2:00 PM</p></div>
+        <a class="etch place" href="#map"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 22s7-6.3 7-12a7 7 0 0 0-14 0c0 5.7 7 12 7 12zm0-9a3 3 0 1 1 0-6 3 3 0 0 1 0 6z"/></svg>The Casa de Teresita Private Resort</a>
+        <p class="tap">Tap for the map</p>
+      </div>
+    </div>
+    </div>
+    <div class="cd" id="cd" aria-live="off">
+      <div><b id="cdD">0</b><span>Days</span></div>
+      <div><b id="cdH">0</b><span>Hours</span></div>
+      <div><b id="cdM">0</b><span>Mins</span></div>
+      <div><b id="cdS">0</b><span>Secs</span></div>
+    </div>
+    <p class="cdnote" id="cdNote">until the safari begins</p>
+    <a class="btn" href="#rsvp">Join the expedition
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
+  </div>
+</section>
+
+<!-- ============ GALLERY ============ -->
+<style>
+.gal-head{position:relative}
+.gal-head .stack{position:absolute;right:-4%;top:-28px;width:clamp(70px,14vw,120px)}
+@media (max-width:600px){.gal-head .stack{display:none}}
+.reel{display:flex;gap:clamp(14px,3vw,26px);overflow-x:auto;scroll-snap-type:x mandatory;padding:26px calc(50vw - 150px) 30px;margin:0 calc(50% - 50vw);scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.reel::-webkit-scrollbar{display:none}
+.shot{flex:0 0 auto;scroll-snap-align:center;background:#FFFDF8;padding:12px 12px 46px;box-shadow:0 12px 26px rgba(61,36,16,.25);position:relative;transition:transform .4s}
+.shot:nth-child(odd){transform:rotate(-3deg)}.shot:nth-child(even){transform:rotate(2.5deg)}
+.shot.on{transform:rotate(0) scale(1.03)}
+.shot img{height:clamp(260px,52vw,380px);width:auto;max-width:none}
+.shot figcaption{position:absolute;left:0;right:0;bottom:8px;text-align:center;font-family:var(--script);font-size:30px;color:var(--b2);line-height:1}
+.shot::before{content:"";position:absolute;top:-10px;left:50%;width:84px;height:24px;margin-left:-42px;background:rgba(216,178,139,.75);transform:rotate(-3deg)}
+.track{position:relative;height:84px;margin-top:-6px}
+.track::before{content:"";position:absolute;left:0;right:0;bottom:16px;border-bottom:4px dashed var(--b4);opacity:.7}
+.track .car{position:absolute;bottom:4px;left:0;width:92px;transition:transform .25s ease-out}
+.galnav{display:flex;justify-content:center;align-items:center;gap:14px}
+.galnav button{width:50px;height:50px;border-radius:50%;border:2px solid var(--b4);background:#FFF8EC;color:var(--b2);cursor:pointer;display:grid;place-items:center}
+.galnav button svg{width:22px;height:22px}
+.dots{display:flex;gap:8px}
+.dots i{width:10px;height:10px;border-radius:50%;background:var(--b5);transition:background .2s,transform .2s}
+.dots i.on{background:var(--b2);transform:scale(1.3)}
+</style>
+<section class="sec" id="gallery" data-sec>
+  <div class="wrap">
+    <div class="gal-head">
+      <p class="kicker">field notes</p>
+      <h2 class="h2">Our little explorer</h2>
+    </div>
+    <p class="lede">Swipe through the snapshots and watch the safari jeep follow along.</p>
+    <div class="reel" id="reel" tabindex="0" aria-label="Photos of Jace">
+      <figure class="shot"><img src="a/photo1.jpg" alt="Jace in his safari explorer outfit and tie, sitting on a lap" loading="lazy"><figcaption>ready to explore</figcaption></figure>
+      <figure class="shot"><img src="a/photo2.jpg" alt="Jace in a lion costume and sunglasses beside a little drum" loading="lazy"><figcaption>king of the jungle</figcaption></figure>
+      <figure class="shot"><img src="a/photo3.jpg" alt="Jace smiling and holding toy balls on the safari set" loading="lazy"><figcaption>all smiles</figcaption></figure>
+      <figure class="shot"><img src="a/photo4.jpg" alt="Jace in an explorer hat holding a toy ball" loading="lazy"><figcaption>on the lookout</figcaption></figure>
+    </div>
+    <div class="track" id="track" aria-hidden="true"><img class="car" id="car" src="a/car.webp" alt=""></div>
+    <div class="galnav">
+      <button type="button" id="prev" aria-label="Previous photo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <div class="dots" id="dots"><i></i><i></i><i></i><i></i></div>
+      <button type="button" id="next" aria-label="Next photo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
+    </div>
+  </div>
+</section>
+
+<!-- ============ DETAILS ============ -->
+<style>
+.plan{display:grid;grid-template-columns:minmax(0,1fr) 170px;gap:10px;align-items:end}
+.plan .post{width:170px;margin-bottom:-10px}
+@media (max-width:640px){.plan{grid-template-columns:1fr}.plan .post{width:120px;margin:-30px auto 0;order:2}}
+.facts{display:grid;gap:18px;margin:0}
+.fact{display:grid;grid-template-columns:48px 1fr;gap:14px;align-items:start}
+.fact svg{width:48px;height:48px}
+.fact dt{font-family:var(--display);color:var(--b2);font-size:19px;line-height:1.2}
+.fact dd{margin:2px 0 0;font-size:17px}
+.fact dd small{display:block;color:var(--ink-soft);font-size:15px}
+</style>
+<section class="sec" id="details" data-sec>
+  <div class="wrap">
+    <p class="kicker">the plan</p>
+    <h2 class="h2">Expedition details</h2>
+    <p class="lede">Pack your sense of adventure. Our little explorer is taking his first big trek around the sun.</p>
+    <div class="plan">
+      <div class="paper">
+        <dl class="facts">
+          <div class="fact">
+            <svg viewBox="0 0 48 48" aria-hidden="true"><rect x="6" y="10" width="36" height="32" rx="6" fill="#B07A46"/><rect x="6" y="10" width="36" height="10" rx="5" fill="#5C3A1E"/><rect x="14" y="5" width="4" height="10" rx="2" fill="#3D2410"/><rect x="30" y="5" width="4" height="10" rx="2" fill="#3D2410"/><text x="24" y="37" text-anchor="middle" font-family="Rye,Georgia,serif" font-size="15" fill="#FFF4E2">18</text></svg>
+            <div><dt>When</dt><dd>Friday, December 18, 2026<small>Celebration starts at 2:00 PM</small></dd></div>
+          </div>
+          <div class="fact">
+            <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 44s14-13 14-24a14 14 0 0 0-28 0c0 11 14 24 14 24z" fill="#5F7F4E"/><circle cx="24" cy="20" r="6" fill="#F7F0E4"/></svg>
+            <div><dt>Where</dt><dd>The Casa de Teresita Private Resort<small>Directions are on the map below.</small></dd></div>
+          </div>
+          <div class="fact">
+            <svg viewBox="0 0 48 48" aria-hidden="true"><ellipse cx="24" cy="32" rx="20" ry="7" fill="#8A5A2A"/><path d="M12 31c0-12 5-19 12-19s12 7 12 19z" fill="#D8B28B"/><rect x="12" y="25" width="24" height="5" fill="#5C3A1E"/></svg>
+            <div><dt>Theme</dt><dd>Safari adventure<small>Come dressed for the trail in browns and light browns.</small></dd></div>
+          </div>
+        </dl>
+      </div>
+      <img class="post" src="a/signpost.webp" alt="" aria-hidden="true">
+    </div>
+  </div>
+</section>
+
+<!-- ============ MAP ============ -->
+<style>
+.mapcard{display:block;position:relative;max-width:560px;margin:0 auto;text-decoration:none;border-radius:20px}
+.mapcard img{width:100%;transition:transform .35s}
+.mapcard:hover img{transform:rotate(-1.5deg) scale(1.02)}
+.mapcard img{animation:nudge 5s ease-in-out infinite}
+@keyframes nudge{0%,80%,100%{transform:none}85%{transform:rotate(-2deg)}90%{transform:rotate(2deg)}95%{transform:rotate(-1deg)}}
+.mapcard .pulse{position:absolute;left:28%;top:57%;width:14%;aspect-ratio:2/1;border:3px solid #C9483E;border-radius:50%;animation:pulse 1.8s ease-out infinite;pointer-events:none}
+@keyframes pulse{from{transform:translate(-50%,-50%) scale(.5);opacity:.9}to{transform:translate(-50%,-50%) scale(1.8);opacity:0}}
+.mapcard .tag{position:absolute;right:4%;bottom:2%;background:var(--leaf-d);color:#FFF8EC;font-weight:700;font-size:14px;padding:8px 14px;border-radius:999px;box-shadow:0 4px 10px rgba(30,45,25,.3)}
+.maprow{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:18px}
+</style>
+<section class="sec" id="map" data-sec>
+  <div class="wrap">
+    <p class="kicker">find the trail</p>
+    <h2 class="h2">Follow the map</h2>
+    <p class="lede">Tap the map and Google Maps will guide you straight to base camp.</p>
+    <a class="mapcard" id="mapLink" href="#" target="_blank" rel="noopener" aria-label="Open The Casa de Teresita Private Resort in Google Maps">
+      <img src="a/mapcompass.webp" alt="Watercolor treasure map with a red location pin and a brass compass">
+      <span class="pulse" aria-hidden="true"></span>
+      <span class="tag">Open in Google Maps ↗</span>
+    </a>
+    <div class="maprow">
+      <a class="btn" id="mapBtn" href="#" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/></svg>Get directions</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ DRESS CODE ============ -->
+<style>
+.dress{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.85fr);gap:clamp(16px,4vw,36px);align-items:center;margin-top:26px}
+@media (max-width:700px){.dress{grid-template-columns:1fr;text-align:center}}
+.swatches{display:flex;gap:clamp(6px,2vw,12px);margin:14px 0 10px}
+@media (max-width:700px){.swatches{justify-content:center}}
+.swatches span{width:clamp(38px,9vw,54px);aspect-ratio:1;border-radius:50%;box-shadow:inset 0 -4px 0 rgba(0,0,0,.12),0 3px 6px rgba(61,36,16,.2)}
+.dress h3{font-family:var(--display);font-weight:400;color:var(--b2);font-size:23px;margin:0;line-height:1.2}
+.dress p{margin:6px 0 0}
+.kids{margin-top:18px;padding:14px 16px;border:2px dashed var(--b4);border-radius:16px;background:rgba(255,250,240,.75);text-align:left;display:grid;grid-template-columns:44px 1fr;gap:12px;align-items:start}
+.kids svg{width:44px;height:52px}
+.kids b{display:block;font-family:var(--display);font-weight:400;color:var(--leaf-d);font-size:18px;line-height:1.2}
+.kids p{margin:4px 0 0;font-size:15.5px}
+.outfits{text-align:center}
+.outfits img{width:min(100%,330px);margin:0 auto}
+.outfits small{display:block;color:var(--ink-soft);font-size:14px;margin-top:6px}
+</style>
+<section class="sec" id="dress" data-sec>
+  <div class="wrap">
+    <p class="kicker">what to wear</p>
+    <h2 class="h2">Dress code</h2>
+    <div class="dress">
+      <div class="paper">
+        <h3>Casual in brown &amp; light brown</h3>
+        <div class="swatches" aria-label="Dress code colors: five shades from dark brown to light brown">
+          <span style="background:#3D2410"></span><span style="background:#5C3A1E"></span><span style="background:#8A5A2A"></span><span style="background:#B07A46"></span><span style="background:#D8B28B"></span>
+        </div>
+        <p>Come comfy in any shade on this palette. No costume needed.</p>
+        <div class="kids">
+          <svg viewBox="0 0 44 52" aria-hidden="true"><path d="M12 30 6 50l8-4 4 6 4-18z" fill="#5F7F4E"/><path d="M32 30l6 20-8-4-4 6-4-18z" fill="#5F7F4E"/><circle cx="22" cy="20" r="18" fill="#D8B28B"/><circle cx="22" cy="20" r="13" fill="#8A5A2A"/><path d="m22 11 2.7 5.5 6 .9-4.4 4.2 1 6L22 24.8l-5.3 2.8 1-6-4.4-4.2 6-.9z" fill="#F7E3B5"/></svg>
+          <div><b>Little explorers, suit up!</b><p>Safari or animal outfits are optional for kids, but there's a prize for the best-dressed little explorer.</p></div>
+        </div>
+      </div>
+      <div class="outfits">
+        <img src="a/outfits.webp" alt="Outfit ideas: a safari explorer set with khaki shirt, green shorts, hat and boots, and a giraffe hoodie with lion overalls">
+        <small>Outfit ideas for the kids</small>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ RSVP ============ -->
+<style>
+.rsvp .paper{max-width:560px;margin:26px auto 0}
+.rsvp .lion{position:absolute;width:clamp(96px,22vw,150px);right:-8%;top:-60px;transform:rotate(6deg)}
+@media (max-width:600px){.rsvp .lion{right:-4%;top:-48px}}
+.field{margin-bottom:18px}
+.field label,.field legend{display:block;font-weight:700;font-size:15px;margin-bottom:6px;color:var(--b2)}
+.field input[type=text],.field textarea{width:100%;font:16px var(--sans);color:var(--ink);background:rgba(255,253,248,.85);border:2px solid var(--b5);border-radius:12px;padding:12px 14px;min-height:48px}
+.field textarea{min-height:96px;resize:vertical}
+.field input:focus,.field textarea:focus{border-color:var(--b3);outline:none;box-shadow:0 0 0 3px rgba(176,122,70,.25)}
+fieldset{border:0;padding:0;margin:0 0 18px}
+.choices{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media (max-width:420px){.choices{grid-template-columns:1fr}}
+.choices label{display:flex;align-items:center;gap:10px;min-height:54px;padding:10px 14px;border:2px solid var(--b5);border-radius:14px;background:rgba(255,253,248,.85);cursor:pointer;font-weight:600;font-size:16px;color:var(--ink);margin:0}
+.choices input{accent-color:var(--b2);width:20px;height:20px;flex:none}
+.choices label:has(input:checked){border-color:var(--b2);background:#F3E4CF}
+.err{color:#A5402F;font-size:14px;min-height:1.2em;margin:4px 0 0}
+.done{text-align:center}
+.done h3{font-family:var(--display);font-weight:400;color:var(--leaf-d);font-size:clamp(26px,6vw,34px);margin:0 0 8px;line-height:1.15}
+.done .row{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:16px}
+.done pre{white-space:pre-wrap;text-align:left;font:14px/1.5 var(--sans);background:rgba(255,253,248,.85);border:1.5px dashed var(--b4);border-radius:12px;padding:12px 14px;margin:14px 0 0}
+.note{font-size:14px;color:var(--ink-soft);margin-top:10px;min-height:1.2em}
+</style>
+<section class="sec rsvp" id="rsvp" data-sec>
+  <div class="wrap">
+    <p class="kicker">kindly reply</p>
+    <h2 class="h2">RSVP for the safari</h2>
+    <p class="lede">Let us know if you can join Jace's first big adventure.</p>
+    <div class="paper" id="rsvpCard">
+      <img class="lion" src="a/lion.webp" alt="" aria-hidden="true">
+      <form id="form" novalidate>
+        <div class="field">
+          <label for="gname">Your name</label>
+          <input type="text" id="gname" name="gname" autocomplete="name" placeholder="e.g. Tita Maria">
+          <p class="err" id="nameErr"></p>
+        </div>
+        <fieldset class="field">
+          <legend>Will you join the expedition?</legend>
+          <div class="choices">
+            <label><input type="radio" name="reply" value="yes" checked>Count me in!</label>
+            <label><input type="radio" name="reply" value="no">Sadly, I can't</label>
+          </div>
+        </fieldset>
+        <div class="field">
+          <label for="msg">A note for Jace <span style="font-weight:400;color:var(--ink-soft)">(optional)</span></label>
+          <textarea id="msg" placeholder="Happy 1st birthday, little explorer!"></textarea>
+        </div>
+        <div style="text-align:center"><button class="btn" type="submit">Send my RSVP</button></div>
+      </form>
+      <div class="done" id="done" hidden>
+        <h3 id="doneTitle">See you on the safari!</h3>
+        <p id="doneText"></p>
+        <pre id="replyText"></pre>
+        <div class="row">
+          <a class="btn" id="mailLink" href="#" hidden>Send RSVP email</a>
+          <button class="btn ghost" type="button" id="copyBtn">Copy my reply</button>
+          <button class="btn ghost" type="button" id="editBtn">Edit</button>
+        </div>
+        <p class="note" id="copyNote" aria-live="polite"></p>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- ============ FOOTER ============ -->
+<style>
+footer{position:relative;z-index:2;text-align:center;padding:20px 0 0;overflow:hidden}
+footer .bye{font-family:var(--script);color:var(--b2);font-size:clamp(46px,11vw,72px);line-height:1;margin:0}
+footer .sub{font-family:var(--display);color:var(--leaf-d);margin:4px 0 0;font-size:18px}
+footer .row{width:min(92%,760px);margin:18px auto 0}
+footer .bush{width:min(120%,900px);margin:-70px auto -40px;opacity:.95}
+.rain{position:fixed;inset:0;pointer-events:none;z-index:5;overflow:hidden}
+.rain img{position:absolute;top:-80px;animation:fall var(--dur) ease-in var(--delay) forwards}
+@keyframes fall{to{transform:translate(var(--drift),110vh) rotate(var(--rot))}}
+</style>
+<footer>
+  <p class="bye">See you there!</p>
+  <p class="sub">With love, Jace's family</p>
+  <img class="row" src="a/row.webp" alt="Baby zebra, elephant, giraffe, lion and hippo sitting in a row">
+  <img class="bush" src="a/bush.webp" alt="" aria-hidden="true">
+</footer>
+<div class="rain" id="rain" aria-hidden="true"></div>
+
+<script>
+{
+/* ============ SETTINGS ============ */
+const SHEET_URL = "https://script.google.com/macros/s/AKfycbwAQM8t1EzHR7p4U1nIQ4WTD-LKromdXgLC0pEsxj4ZZaUz5AGVzGWMpaiZCX51Q5eR/exec";  // Google Apps Script web app URL (ends in /exec). See README.
+const RSVP_EMAIL = "";  // optional backup: an email address guests can also send to
+const PLACE = "The Casa de Teresita Private Resort";
+const MAPS_LINK = "";  // paste the resort's exact Google Maps share link here, e.g. "https://maps.app.goo.gl/..."
+const MAPS_URL = MAPS_LINK || "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(PLACE);
+const EVENT = new Date("2026-12-18T14:00:00+08:00");
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+document.getElementById("mapLink").href = MAPS_URL;
+document.getElementById("mapBtn").href = MAPS_URL;
+
+/* ---- countdown ---- */
+const cd = {d:document.getElementById("cdD"),h:document.getElementById("cdH"),m:document.getElementById("cdM"),s:document.getElementById("cdS")};
+const cdNote = document.getElementById("cdNote");
+function tick(){
+  let t = Math.max(0, EVENT - Date.now());
+  const d = Math.floor(t/864e5); t -= d*864e5;
+  const h = Math.floor(t/36e5); t -= h*36e5;
+  const m = Math.floor(t/6e4); const s = Math.floor((t - m*6e4)/1e3);
+  cd.d.textContent = d; cd.h.textContent = String(h).padStart(2,"0");
+  cd.m.textContent = String(m).padStart(2,"0"); cd.s.textContent = String(s).padStart(2,"0");
+  if(EVENT - Date.now() <= 0){
+    const after = Date.now() - EVENT > 6*36e5;
+    cdNote.textContent = after ? "Thank you for joining the safari!" : "The safari is on today!";
+  }
+}
+tick(); setInterval(tick, 1000);
+
+/* ---- gallery + jeep ---- */
+const reel = document.getElementById("reel");
+const shots = [...reel.children];
+const dots = [...document.querySelectorAll("#dots i")];
+const car = document.getElementById("car"), track = document.getElementById("track");
+let cur = 0;
+function update(){
+  const max = reel.scrollWidth - reel.clientWidth;
+  const p = max > 0 ? reel.scrollLeft / max : 0;
+  car.style.transform = `translateX(${p * (track.clientWidth - car.clientWidth)}px)`;
+  const mid = reel.scrollLeft + reel.clientWidth/2;
+  let best = 0, bd = Infinity;
+  shots.forEach((s,i)=>{const c = s.offsetLeft + s.offsetWidth/2; const dd = Math.abs(c - mid); if(dd < bd){bd = dd; best = i;}});
+  cur = best;
+  shots.forEach((s,i)=>s.classList.toggle("on", i===best));
+  dots.forEach((d,i)=>d.classList.toggle("on", i===best));
+}
+function go(i){
+  i = (i + shots.length) % shots.length;
+  const s = shots[i];
+  reel.scrollTo({left: s.offsetLeft - (reel.clientWidth - s.offsetWidth)/2, behavior: reduce ? "auto" : "smooth"});
+}
+reel.addEventListener("scroll", ()=>requestAnimationFrame(update), {passive:true});
+document.getElementById("prev").addEventListener("click", ()=>go(cur-1));
+document.getElementById("next").addEventListener("click", ()=>go(cur+1));
+reel.addEventListener("keydown", e=>{
+  if(e.key==="ArrowLeft"){e.preventDefault(); go(cur-1);}
+  if(e.key==="ArrowRight"){e.preventDefault(); go(cur+1);}
+});
+const ro = new ResizeObserver(update); ro.observe(reel);
+shots.forEach(s=>s.querySelector("img").addEventListener("load", update));
+
+/* ---- RSVP ---- */
+const form = document.getElementById("form"), nameIn = document.getElementById("gname");
+const done = document.getElementById("done"), mailLink = document.getElementById("mailLink");
+let lastText = "";
+nameIn.addEventListener("input", ()=>{ document.getElementById("nameErr").textContent = ""; });
+const sendBtn = form.querySelector('button[type="submit"]');
+let sending = false;
+async function sendToSheet(d){
+  if(!/^https:\/\/script\.google\.com\//.test(SHEET_URL)) return false;
+  try{
+    await fetch(SHEET_URL, {method:"POST", mode:"no-cors", headers:{"Content-Type":"text/plain;charset=utf-8"}, body:JSON.stringify(d)});
+    return true;
+  }catch(_){ return false; }
+}
+form.addEventListener("submit", async e=>{
+  e.preventDefault();
+  if(sending) return;
+  const name = nameIn.value.trim();
+  if(!name){ document.getElementById("nameErr").textContent = "Please add your name so we know who's coming."; nameIn.focus(); return; }
+  const yes = form.reply.value === "yes";
+  const note = document.getElementById("msg").value.trim();
+  lastText = [
+    "RSVP for Jace Dylan's Safari 1st Birthday",
+    "Friday, December 18, 2026, 2:00 PM",
+    "",
+    "Name: " + name,
+    "Response: " + (yes ? "Will attend" : "Can't attend"),
+    "Note for Jace: " + (note || "(none)")
+  ].join("\n");
+  sending = true; sendBtn.disabled = true; sendBtn.textContent = "Sending…";
+  const saved = await sendToSheet({name: name.slice(0,120), response: yes ? "Will attend" : "Can't attend", note: note.slice(0,1000)});
+  sending = false; sendBtn.disabled = false; sendBtn.textContent = "Send my RSVP";
+  const first = name.split(/\s+/)[0];
+  document.getElementById("doneTitle").textContent = yes ? `See you on the safari, ${first}!` : `Thank you, ${first}`;
+  document.getElementById("replyText").textContent = lastText;
+  if(saved){
+    mailLink.hidden = true;
+    document.getElementById("doneText").textContent = yes
+      ? "Your RSVP is in! We can't wait to see you on December 18."
+      : "Your reply is in. We'll miss you, and thank you for letting us know.";
+    document.getElementById("replyText").hidden = true;
+    document.getElementById("copyBtn").hidden = true;
+  }else if(RSVP_EMAIL){
+    document.getElementById("replyText").hidden = false; document.getElementById("copyBtn").hidden = false;
+    const subject = `RSVP: ${name} ${yes ? "will attend" : "can't attend"} (Jace's 1st Birthday)`;
+    mailLink.href = `mailto:${RSVP_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(lastText)}`;
+    mailLink.hidden = false;
+    document.getElementById("doneText").textContent = `Tap Send RSVP email to send your reply to ${RSVP_EMAIL}. It opens in your email app already filled in.`;
+  }else{
+    document.getElementById("replyText").hidden = false; document.getElementById("copyBtn").hidden = false;
+    mailLink.hidden = true;
+    document.getElementById("doneText").textContent = "We couldn't send your reply automatically. Copy it below and send it to Jace's family.";
+  }
+  form.hidden = true; done.hidden = false;
+  document.getElementById("rsvpCard").scrollIntoView({behavior: reduce ? "auto" : "smooth", block:"center"});
+  if(yes) shower(22, true);
+});
+document.getElementById("editBtn").addEventListener("click", ()=>{
+  form.hidden = false; done.hidden = true; document.getElementById("copyNote").textContent = ""; nameIn.focus();
+});
+document.getElementById("copyBtn").addEventListener("click", async ()=>{
+  const n = document.getElementById("copyNote");
+  try{ await navigator.clipboard.writeText(lastText); n.textContent = "Copied! Paste it into a message to Jace's family."; }
+  catch(_){ n.textContent = "Couldn't copy automatically. Press and hold the text above to copy it."; }
+});
+
+/* ---- falling leaves ---- */
+const rain = document.getElementById("rain");
+const LEAVES = ["a/leaf4.webp","a/leaf5.webp"];
+const FACES = ["a/face1.webp","a/face2.webp","a/face3.webp","a/face4.webp","a/face5.webp","a/face6.webp","a/face7.webp","a/face8.webp"];
+function shower(n, party){
+  if(reduce) return;
+  const small = innerWidth < 640;
+  for(let i=0;i<n;i++){
+    const img = new Image(); img.alt = "";
+    const kind = i % 3 === 0 ? "face" : (party && i % 5 === 1 ? "hat" : "leaf");
+    img.src = kind === "face" ? FACES[Math.floor(Math.random()*FACES.length)] : kind === "hat" ? "a/hat.webp" : LEAVES[i % LEAVES.length];
+    const base = kind === "face" ? 54 + Math.random()*30 : kind === "hat" ? 26 + Math.random()*14 : 22 + Math.random()*26;
+    img.style.width = base * (small ? .8 : 1) + "px";
+    if(kind === "face"){ img.style.filter = "drop-shadow(0 4px 6px rgba(40,30,20,.3))"; img.style.setProperty("--rot", (Math.random()*120 - 60).toFixed(0) + "deg"); }
+    img.style.left = Math.random()*100 + "vw";
+    if(kind !== "face") img.style.setProperty("--rot", (Math.random()*600 - 300).toFixed(0) + "deg");
+    img.style.setProperty("--dur", (2.8 + Math.random()*2).toFixed(2) + "s");
+    img.style.setProperty("--delay", (Math.random()*1).toFixed(2) + "s");
+    img.style.setProperty("--drift", (Math.random()*20 - 10).toFixed(1) + "vw");
+    img.addEventListener("animationend", ()=>img.remove());
+    rain.append(img);
+  }
+}
+let seen = null, last = 0;
+const io = new IntersectionObserver(es=>{
+  es.forEach(en=>{
+    if(!en.isIntersecting || en.target.id === seen) return;
+    const first = seen === null; seen = en.target.id;
+    const now = performance.now();
+    if(!first && now - last > 1500){ last = now; shower(innerWidth < 640 ? 9 : 14); }
+  });
+},{rootMargin:"-45% 0px -45% 0px"});
+document.querySelectorAll("[data-sec]").forEach(s=>io.observe(s));
+addEventListener("load", ()=>setTimeout(()=>shower(innerWidth < 640 ? 10 : 16, true), 400));
+}
+</script>
+</body>
+</html>
